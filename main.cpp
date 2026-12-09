@@ -35,13 +35,18 @@ public:
                 prodVect = it;
             }
         }
-        cout << num << ") " << 
+        cout << num << ") " << name << ":\n";
+        for (int i = 0; i < prodVect.size(); ++i) {
+            cout << setw(6) << (i + 1) << ") " << prodVect.at(i).name << " $" << float(prodVect.at(i).price) / 100;
+        }
     }
 
 };
 
 int main() {
-    
+    // hardcoded store data
+    vector<vector<Product>> TJstock = {{Product("Gala", "Apple", 122), Product("Fuji", "Apple", 89)}, {Product("Cheerios", "Cereal", 599)}, {Product("Sweet Potato", "Potato", 45)}};
+    vector<vector<Product>> WalMartstock
 
     return 0;
 }
