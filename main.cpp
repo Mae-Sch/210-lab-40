@@ -46,7 +46,8 @@ public:
 int main() {
     // hardcoded store data
     vector<vector<Product>> TJstock = {{Product("Gala", "Apple", 122), Product("Fuji", "Apple", 89)}, {Product("Cheerios", "Cereal", 599)}, {Product("Sweet Potato", "Potato", 45)}};
-    vector<vector<Product>> WalMartstock
+    vector<vector<Product>> WalMartstock = {{Product("Red Delicious", "Apple", 72), Product("Granny Smith", "Apple", 102)}, {Product("Russet", "Potato", 56)}, {Product("Ham and Cheese", "Sandwich", 499), Product("PB&J", "Sandwich", 299)}};
+    
 
     return 0;
 }
