@@ -56,6 +56,7 @@ int main() {
 
     vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock)};
 
+
     // beginning user menu for this alpha of the program
     cout << "What would you like to buy?\n";
     string userProd;
@@ -70,6 +71,16 @@ int main() {
     }
     if (itemFound == false) {
         cout << "this item is not available at any store\n";
+    }
+
+    // program menu (for final project)
+    const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
+    char input;
+    While(input != E) {
+        case(S):
+        // continue shopping
+        break;
+
     }
 
     return 0;
