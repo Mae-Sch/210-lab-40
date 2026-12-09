@@ -26,7 +26,7 @@ public:
         stock = s;
     }
 
-    void display(string searchCat, int num) {
+    bool display(string searchCat, int num) {
         bool hasCat = false;
         vector<Product> prodVect;
         for (auto it : stock) {
@@ -35,10 +35,15 @@ public:
                 prodVect = it;
             }
         }
-        cout << num << ") " << name << ":\n";
-        for (int i = 0; i < prodVect.size(); ++i) {
-            cout << setw(6) << (i + 1) << ") " << prodVect.at(i).name << " $" << float(prodVect.at(i).price) / 100;
-            cout << endl;
+        if (hasCat) {
+            cout << num << ") " << name << ":\n";
+            for (int i = 0; i < prodVect.size(); ++i) {
+                cout << setw(6) << (i + 1) << ") " << prodVect.at(i).name << " $" << float(prodVect.at(i).price) / 100;
+                cout << endl;
+            }
+            return true;
+        } else {
+            return false;
         }
     }
 
@@ -51,9 +56,20 @@ int main() {
 
     vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock)};
 
-    // testing code
+    // beginning user menu for this alpha of the program
+    cout << "What would you like to buy?\n";
+    string userProd;
+    cin >> userProd;
+
+    // iterate through all stores, searching for item
+    bool itemFound = false;
     for (int i = 0; i < Stores.size(); ++i) {
-        Stores.at(i).display("Apple", i + 1);
+        if (Stores.at(i).display(userProd, i + 1)) {
+            itemFound = true;
+        }
+    }
+    if (itemFound == false) {
+        cout << "this item is not available at any store\n";
     }
 
     return 0;
