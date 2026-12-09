@@ -38,6 +38,7 @@ public:
         cout << num << ") " << name << ":\n";
         for (int i = 0; i < prodVect.size(); ++i) {
             cout << setw(6) << (i + 1) << ") " << prodVect.at(i).name << " $" << float(prodVect.at(i).price) / 100;
+            cout << endl;
         }
     }
 
@@ -46,8 +47,14 @@ public:
 int main() {
     // hardcoded store data
     vector<vector<Product>> TJstock = {{Product("Gala", "Apple", 122), Product("Fuji", "Apple", 89)}, {Product("Cheerios", "Cereal", 599)}, {Product("Sweet Potato", "Potato", 45)}};
-    vector<vector<Product>> WalMartstock = {{Product("Red Delicious", "Apple", 72), Product("Granny Smith", "Apple", 102)}, {Product("Russet", "Potato", 56)}, {Product("Ham and Cheese", "Sandwich", 499), Product("PB&J", "Sandwich", 299)}};
-    
+    vector<vector<Product>> Walmartstock = {{Product("Red Delicious", "Apple", 72), Product("Granny Smith", "Apple", 102)}, {Product("Russet", "Potato", 56)}, {Product("Ham and Cheese", "Sandwich", 499), Product("PB&J", "Sandwich", 299)}};
+
+    vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock)};
+
+    // testing code
+    for (int i = 0; i < Stores.size(); ++i) {
+        Stores.at(i).display("Apple", i + 1);
+    }
 
     return 0;
 }
