@@ -53,9 +53,10 @@ int main() {
     // hardcoded store data
     vector<vector<Product>> TJstock = {{Product("Gala", "Apple", 122), Product("Fuji", "Apple", 89)}, {Product("Cheerios", "Cereal", 599)}, {Product("Sweet Potato", "Potato", 45)}};
     vector<vector<Product>> Walmartstock = {{Product("Red Delicious", "Apple", 72), Product("Granny Smith", "Apple", 102)}, {Product("Russet", "Potato", 56)}, {Product("Ham and Cheese", "Sandwich", 499), Product("PB&J", "Sandwich", 299)}};
-    vector<vector<Product>> Safeway = {{Product("Gala", "Apple", 109)}, {Product("Raisin Bran", "Cereal", 674), Product("Apple Jack", "Cereal", 399)}, {Product("Caprese Sandwich", "Sandwich", 1200)}}
+    vector<vector<Product>> Safewaystock = {{Product("Gala", "Apple", 109)}, {Product("Raisin Bran", "Cereal", 674), Product("Apple Jack", "Cereal", 399)}, {Product("Caprese Sandwich", "Sandwich", 1200)}, {Product("Half-sour", "Pickle", 699)}};
+    vector<vector<Product>> WholeFoodstock = {{Product("Fuji", "Apple", 67)}, {Product("Yukon Gold", "Potato", 62), Product("Russet", "Potato", 51)}, {Product("Ham and Cheese", "Sandwich", 399), Product{"PB&J", "Sandwich", 322}}, {Product("Dill", "Pickle", 599)}};
 
-    vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock)};
+    vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock), Store("Safeway", Safewaystock), Store("Whole Foods", WholeFoodstock)};
 
 
     // beginning user menu for this alpha of the program
@@ -79,16 +80,20 @@ int main() {
     char input;
     cout << MENU;
     cin >> input;
-    While(input != E) {
-        case(S):
+    while(input != 'E') {
+        switch(input) {
+            case('S'):
         // continue shopping
-        break;
-        case(C):
+            break;
+            case('C'):
         // show 'recipt' and chechout
-        break;
-        case(V):
+            break;
+            case('V'):
         // display cart so far
-        break;
+            break;
+            default:
+            break;
+        }
     }
 
     return 0;
