@@ -53,6 +53,7 @@ int main() {
     // hardcoded store data
     vector<vector<Product>> TJstock = {{Product("Gala", "Apple", 122), Product("Fuji", "Apple", 89)}, {Product("Cheerios", "Cereal", 599)}, {Product("Sweet Potato", "Potato", 45)}};
     vector<vector<Product>> Walmartstock = {{Product("Red Delicious", "Apple", 72), Product("Granny Smith", "Apple", 102)}, {Product("Russet", "Potato", 56)}, {Product("Ham and Cheese", "Sandwich", 499), Product("PB&J", "Sandwich", 299)}};
+    vector<vector<Product>> Safeway = {{Product("Gala", "Apple", 109)}, {Product("Raisin Bran", "Cereal", 674), Product("Apple Jack", "Cereal", 399)}, {Product("Caprese Sandwich", "Sandwich", 1200)}}
 
     vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock)};
 
@@ -76,11 +77,18 @@ int main() {
     // program menu (for final project)
     const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
     char input;
+    cout << MENU;
+    cin >> input;
     While(input != E) {
         case(S):
         // continue shopping
         break;
-
+        case(C):
+        // show 'recipt' and chechout
+        break;
+        case(V):
+        // display cart so far
+        break;
     }
 
     return 0;
