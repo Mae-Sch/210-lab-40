@@ -82,17 +82,30 @@ int main() {
     cin >> input;
     while(input != 'E') {
         switch(input) {
-            case('S'):
+            case 'S':
         // continue shopping
+            cout << "What would you like to buy?\n";
+        cin >> userProd;
+
+        // iterate through all stores, searching for item
+        itemFound = false;
+        for (int i = 0; i < Stores.size(); ++i) {
+            if (Stores.at(i).display(userProd, i + 1)) {
+            itemFound = true;
+            }
+        }
+        if (itemFound == false) {
+            cout << "this item is not available at any store\n";
+        }
             break;
-            case('C'):
+            case 'C':
         // show 'recipt' and chechout
             break;
-            case('V'):
+            case 'V':
         // display cart so far
             break;
             default:
-            break;
+            cout << "invalid input, try again\n";
         }
     }
 
