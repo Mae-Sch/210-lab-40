@@ -46,7 +46,12 @@ public:
             return false;
         }
     }
+};
 
+// node for Stores singley linked list
+struct Node {
+    Store store;
+    Node* next = nullptr;
 };
 
 int main() {
@@ -57,6 +62,14 @@ int main() {
     vector<vector<Product>> WholeFoodstock = {{Product("Fuji", "Apple", 67)}, {Product("Yukon Gold", "Potato", 62), Product("Russet", "Potato", 51)}, {Product("Ham and Cheese", "Sandwich", 399), Product{"PB&J", "Sandwich", 322}}, {Product("Dill", "Pickle", 599)}};
 
     vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock), Store("Safeway", Safewaystock), Store("Whole Foods", WholeFoodstock)};
+
+    // reading data into linked list
+    Node head = Node(Stores.at(0));
+    Node *currentNode = &head;
+    for (int i = 1; i < Stores.size(); ++i) {
+        currentNode->next = new Node(Stores.at(i));
+        currentNode = currentNode->next;
+    }
 
 
     // beginning user menu for this alpha of the program
@@ -91,7 +104,7 @@ int main() {
             itemFound = false;
             for (int i = 0; i < Stores.size(); ++i) {
                 if (Stores.at(i).display(userProd, i + 1)) {
-                itemFound = true;
+                    itemFound = true;
                 }
             }
             if (itemFound == false) {
@@ -100,9 +113,11 @@ int main() {
             break;
             case 'C':
         // show 'recipt' and chechout
+            cout << "coming soon\n";
             break;
             case 'V':
         // display cart so far
+            cout << "coming soon\n";
             break;
             default:
             cout << "invalid input, try again\n";
