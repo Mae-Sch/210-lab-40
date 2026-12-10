@@ -71,7 +71,6 @@ int main() {
         currentNode = currentNode->next;
     }
 
-
     // beginning user menu for this alpha of the program
     cout << "What would you like to buy?\n";
     string userProd;
@@ -79,10 +78,19 @@ int main() {
 
     // iterate through all stores, searching for item
     bool itemFound = false;
-    for (int i = 0; i < Stores.size(); ++i) {
+    /*for (int i = 0; i < Stores.size(); ++i) {
         if (Stores.at(i).display(userProd, i + 1)) {
             itemFound = true;
         }
+    }*/
+    currentNode = &head;
+    int currentNum = 0;
+    while (currentNode != nullptr) {
+        if (currentNode->store.display(userProd, currentNum)) {
+            itemFound = true;
+            ++currentNum;
+        }
+        currentNode = currentNode->next;
     }
     if (itemFound == false) {
         cout << "this item is not available at any store\n";
