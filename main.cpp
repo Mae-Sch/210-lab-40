@@ -95,6 +95,9 @@ int main() {
     // variables used in switch case
     bool itemFound = false;
     string userProd;
+    int cartTotal = 0;
+    int storeSelect;
+    string itemSelect;
 
     while(input != 'E') {
         switch(input) {
@@ -118,9 +121,26 @@ int main() {
                 currentNode = currentNode->next;
             }
             if (itemFound == false) {
-                cout << "this item is not available at any store\n";
-        }
+                cout << userProd << " is not available at any store\n";
+            }
             shoppingList.pop();
+
+        // 'add to cart' menu
+            
+            cout << "Would you like to add any of the above to your cart?\n"
+            "Type the number of the store to buy from, or '0' for none: ";
+            cin << storeSelect;
+            cout << "Type the item number from this store you would like: ";
+            cin 
+            currentNode = &head;
+            while (currentNode != nullptr) {
+                if (currentNode->store.ID == storeSelect) {
+                    for (auto it : currentNode->store.stock)
+                        if (it.at(0).category == )
+                }
+                currentNode = currentNode->next;
+            }
+
             break;
 
             case 'C':
@@ -132,7 +152,7 @@ int main() {
         // display cart so far
             cout << "coming soon\n";
             break;
-            
+
             default:
             cout << "invalid input, try again\n";
         }
