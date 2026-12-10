@@ -85,16 +85,16 @@ int main() {
             case 'S':
         // continue shopping
             cout << "What would you like to buy?\n";
-        cin >> userProd;
+            cin >> userProd;
 
         // iterate through all stores, searching for item
-        itemFound = false;
-        for (int i = 0; i < Stores.size(); ++i) {
-            if (Stores.at(i).display(userProd, i + 1)) {
-            itemFound = true;
+            itemFound = false;
+            for (int i = 0; i < Stores.size(); ++i) {
+                if (Stores.at(i).display(userProd, i + 1)) {
+                itemFound = true;
+                }
             }
-        }
-        if (itemFound == false) {
+            if (itemFound == false) {
             cout << "this item is not available at any store\n";
         }
             break;
@@ -107,6 +107,8 @@ int main() {
             default:
             cout << "invalid input, try again\n";
         }
+        cout << MENU;
+        cin >> input;
     }
 
     return 0;
