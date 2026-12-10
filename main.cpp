@@ -76,7 +76,15 @@ int main() {
 
     // grocery list input
     // creates the queue for the shopping list and reads from console
-    cout << "Enter the items you would like to shop for. whne you are done, type 'Done'\n";
+    queue<string> shoppingList;
+    cout << "Enter the items you would like to shop for. when you are done, type 'Done'\n";
+    string currentItem;
+    cin >> currentItem;
+    shoppingList.push(currentItem);
+    while (currentItem != "Done") {
+        cin >> currentItem;
+        shoppingList.push(currentItem);
+    }
 
     // program menu (for final project)
     const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
@@ -92,8 +100,8 @@ int main() {
         switch(input) {
             case 'S':
         // continue shopping
-            cout << "What would you like to buy?\n";
-            cin >> userProd;
+        // reads next item in shopping queue, then deletes it at the end of the case
+            userProd = shoppingList.front();
 
         // iterate through all stores, searching for item
             itemFound = false;
@@ -112,15 +120,19 @@ int main() {
             if (itemFound == false) {
                 cout << "this item is not available at any store\n";
         }
+            shoppingList.pop();
             break;
+
             case 'C':
         // show 'recipt' and chechout
             cout << "coming soon\n";
             break;
+
             case 'V':
         // display cart so far
             cout << "coming soon\n";
             break;
+            
             default:
             cout << "invalid input, try again\n";
         }
