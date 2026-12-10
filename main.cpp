@@ -74,34 +74,20 @@ int main() {
         currentNode = currentNode->next;
     }
 
-    // beginning user menu for this alpha of the program
-    cout << "What would you like to buy?\n";
-    string userProd;
-    cin >> userProd;
-
-    // iterate through all stores, searching for item
-    bool itemFound = false;
-    /*for (int i = 0; i < Stores.size(); ++i) {
-        if (Stores.at(i).display(userProd, i + 1)) {
-            itemFound = true;
-        }
-    }*/
-    currentNode = &head;
-    while (currentNode != nullptr) {
-        if (currentNode->store.display(userProd)) {
-            itemFound = true;
-        }
-        currentNode = currentNode->next;
-    }
-    if (itemFound == false) {
-        cout << "this item is not available at any store\n";
-    }
+    // grocery list input
+    // creates the queue for the shopping list and reads from console
+    cout << "Enter the items you would like to shop for. whne you are done, type 'Done'\n";
 
     // program menu (for final project)
     const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
     char input;
     cout << MENU;
     cin >> input;
+
+    // variables used in switch case
+    bool itemFound = false;
+    string userProd;
+
     while(input != 'E') {
         switch(input) {
             case 'S':
@@ -111,13 +97,20 @@ int main() {
 
         // iterate through all stores, searching for item
             itemFound = false;
-            for (int i = 0; i < Stores.size(); ++i) {
+            /*for (int i = 0; i < Stores.size(); ++i) {
                 if (Stores.at(i).display(userProd)) {
                     itemFound = true;
                 }
+            }*/
+            currentNode = &head;
+            while (currentNode != nullptr) {
+                if (currentNode->store.display(userProd)) {
+                    itemFound = true;
+                }
+                currentNode = currentNode->next;
             }
             if (itemFound == false) {
-            cout << "this item is not available at any store\n";
+                cout << "this item is not available at any store\n";
         }
             break;
             case 'C':
