@@ -20,13 +20,16 @@ class Store {
 public:
     string name;
     vector<vector<Product>> stock;
+    int ID;
 
-    Store(string n, vector<vector<Product>> s){
+    Store(string n, vector<vector<Product>> s, int d){
         name = n;
         stock = s;
+        // using nagative value to make initializiation errors obvious
+        ID = d;
     }
 
-    bool display(string searchCat, int num) {
+    bool display(string searchCat) {
         bool hasCat = false;
         vector<Product> prodVect;
         for (auto it : stock) {
@@ -36,7 +39,7 @@ public:
             }
         }
         if (hasCat) {
-            cout << num << ") " << name << ":\n";
+            cout << ID << ") " << name << ":\n";
             for (int i = 0; i < prodVect.size(); ++i) {
                 cout << setw(6) << (i + 1) << ") " << prodVect.at(i).name << " $" << float(prodVect.at(i).price) / 100;
                 cout << endl;
@@ -61,7 +64,7 @@ int main() {
     vector<vector<Product>> Safewaystock = {{Product("Gala", "Apple", 109)}, {Product("Raisin Bran", "Cereal", 674), Product("Apple Jack", "Cereal", 399)}, {Product("Caprese Sandwich", "Sandwich", 1200)}, {Product("Half-sour", "Pickle", 699)}};
     vector<vector<Product>> WholeFoodstock = {{Product("Fuji", "Apple", 67)}, {Product("Yukon Gold", "Potato", 62), Product("Russet", "Potato", 51)}, {Product("Ham and Cheese", "Sandwich", 399), Product{"PB&J", "Sandwich", 322}}, {Product("Dill", "Pickle", 599)}};
 
-    vector<Store> Stores = {Store("Trader Joe's", TJstock), Store("Walmart", Walmartstock), Store("Safeway", Safewaystock), Store("Whole Foods", WholeFoodstock)};
+    vector<Store> Stores = {Store("Trader Joe's", TJstock, 1), Store("Walmart", Walmartstock, 2), Store("Safeway", Safewaystock, 3), Store("Whole Foods", WholeFoodstock, 4)};
 
     // reading data into linked list
     Node head = Node(Stores.at(0));
@@ -84,11 +87,9 @@ int main() {
         }
     }*/
     currentNode = &head;
-    int currentNum = 0;
     while (currentNode != nullptr) {
-        if (currentNode->store.display(userProd, currentNum)) {
+        if (currentNode->store.display(userProd)) {
             itemFound = true;
-            ++currentNum;
         }
         currentNode = currentNode->next;
     }
@@ -111,7 +112,7 @@ int main() {
         // iterate through all stores, searching for item
             itemFound = false;
             for (int i = 0; i < Stores.size(); ++i) {
-                if (Stores.at(i).display(userProd, i + 1)) {
+                if (Stores.at(i).display(userProd)) {
                     itemFound = true;
                 }
             }
