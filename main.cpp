@@ -143,7 +143,7 @@ int main() {
 
                                     // add it.at(curItemNum) to cart, with quantity
                                     cartTotal += (it.at(curItemNum - 1).price) * quantity;
-                                    cout << "current cart total is: " << float(cartTotal) / 100 << endl;
+                                    cout << "current cart total is: $" << float(cartTotal) / 100 << endl;
                                 }
                             }
                         }
