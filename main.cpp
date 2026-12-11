@@ -99,6 +99,7 @@ int main() {
     int cartTotal = 0;
     int storeSelect;
     int itemSelect;
+    stack<Product> tempStack;
 
     while(input != 'E') {
         switch(input) {
@@ -168,7 +169,12 @@ int main() {
 
             case 'V':
         // display cart so far
-            cout << "coming soon\n";
+            tempStack = cart;
+            cout << endl << setw(4) << "#" << setw(20) << "Product" << setw(7) << "$" << endl;
+            while (!tempStack.empty()) {
+                cout << setw(4) << tempStack.top().quantity << setw(20) << tempStack.top().name << setw(7) << float(tempStack.top().price * tempStack.top().quantity)  / 100 << endl;
+                tempStack.pop();
+            }
             break;
 
             default:
