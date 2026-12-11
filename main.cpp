@@ -88,9 +88,7 @@ int main() {
 
     // program menu (for final project)
     const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
-    char input;
-    cout << MENU;
-    cin >> input;
+    char input = 'S';
 
     // variables used in switch case
     bool itemFound = false;
