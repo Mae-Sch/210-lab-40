@@ -137,14 +137,15 @@ int main() {
                 if (currentNode->store.ID == storeSelect) {
                     for (auto it : currentNode->store.stock) {
                         if (it.at(0).category == userProd) {
-                            for (int curItemNum = 1; curItemNum < it.size(); ++curItemNum) {
+                            for (int curItemNum = 1; curItemNum <= it.size(); ++curItemNum) {
                                 if (curItemNum == itemSelect) {
-                                    cout << "how many " << userProd << " would you like?";
+                                    cout << "how many " << userProd << " would you like? ";
                                     int quantity;
                                     cin >> quantity;
 
-                                    // add it.at(curItemNum) to cart, with quanity
-                                    cartTotal += it.at(curItemNum).price;
+                                    // add it.at(curItemNum) to cart, with quantity
+                                    cartTotal += (it.at(curItemNum - 1).price) * quantity;
+                                    cout << "current cart total is: " << float(cartTotal) / 100 << endl;
                                 }
                             }
                         }
