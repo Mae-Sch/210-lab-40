@@ -132,7 +132,8 @@ int main() {
             cout << "Would you like to add any of the above to your cart?\n"
             "Type the number of the store to buy from, or '0' for none: ";
             cin >> storeSelect;
-            cout << "Type the item number from this store you would like: ";
+            if (storeSelect != 0) {
+                cout << "Type the item number from this store you would like: ";
             cin >> itemSelect;
             currentNode = &head;
             while (currentNode != nullptr) {
@@ -146,11 +147,11 @@ int main() {
                                     cin >> quantity;
 
                                     // add it.at(curItemNum) to cart, with quantity
-                                    Product tempProd = it.at(curItemNum);
+                                    Product tempProd = it.at(curItemNum - 1);
                                     tempProd.quantity = quantity;
                                     cart.push(tempProd);
 
-                                    cartTotal += (it.at(curItemNum).price) * quantity;
+                                    cartTotal += (it.at(curItemNum - 1).price) * quantity;
                                     cout << "current cart total is: $" << float(cartTotal) / 100 << endl;
                                 }
                             }
@@ -158,6 +159,7 @@ int main() {
                     }
                 }
                 currentNode = currentNode->next;
+            }
             }
             }
             break;
@@ -171,8 +173,8 @@ int main() {
                 cout << setw(4) << tempStack.top().quantity << setw(20) << tempStack.top().name << setw(7) << float(tempStack.top().price * tempStack.top().quantity)  / 100 << endl;
                 tempStack.pop();
             }
-            cout << "Total cost: " << cartTotal << endl;
-            cout << "Thank you for shopping!";
+            cout << "Total cost: " << float(cartTotal) / 100 << endl;
+            cout << "Thank you for shopping!\n";
             input = 'E';
             break;
 
