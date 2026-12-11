@@ -150,7 +150,7 @@ int main() {
                                     tempProd.quantity = quantity;
                                     cart.push(tempProd);
 
-                                    cartTotal += (it.at(curItemNum - 1).price) * quantity;
+                                    cartTotal += (it.at(curItemNum).price) * quantity;
                                     cout << "current cart total is: $" << float(cartTotal) / 100 << endl;
                                 }
                             }
@@ -164,24 +164,36 @@ int main() {
 
             case 'C':
         // show 'recipt' and chechout
-            cout << "coming soon\n";
+            cout << "Here is your reciept\n";
+            tempStack = cart;
+            cout << setw(4) << "#" << setw(20) << "Product" << setw(7) << "$" << endl;
+            while (!tempStack.empty()) {
+                cout << setw(4) << tempStack.top().quantity << setw(20) << tempStack.top().name << setw(7) << float(tempStack.top().price * tempStack.top().quantity)  / 100 << endl;
+                tempStack.pop();
+            }
+            cout << "Total cost: " << cartTotal << endl;
+            cout << "Thank you for shopping!";
+            input = 'E';
             break;
 
             case 'V':
         // display cart so far
             tempStack = cart;
-            cout << endl << setw(4) << "#" << setw(20) << "Product" << setw(7) << "$" << endl;
+            cout << setw(4) << "#" << setw(20) << "Product" << setw(7) << "$" << endl;
             while (!tempStack.empty()) {
                 cout << setw(4) << tempStack.top().quantity << setw(20) << tempStack.top().name << setw(7) << float(tempStack.top().price * tempStack.top().quantity)  / 100 << endl;
                 tempStack.pop();
             }
+            cout << "Total cost: $" << float(cartTotal) / 100 << endl;
             break;
 
             default:
             cout << "invalid input, try again\n";
         }
-        cout << MENU;
-        cin >> input;
+        if (input != 'E') {
+            cout << MENU;
+            cin >> input;
+        }
     }
 
     return 0;
