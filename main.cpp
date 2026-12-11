@@ -14,6 +14,7 @@ struct Product {
     string name;
     string category;
     int price;
+    int quantity = 0;
 };
 
 class Store {
@@ -90,6 +91,8 @@ int main() {
     const string MENU = "S - continue shopping\nC - checkout\nE - exit and cancel order\nV - view cart\n";
     char input = 'S';
 
+    stack<Product> cart;
+
     // variables used in switch case
     bool itemFound = false;
     string userProd;
@@ -124,7 +127,7 @@ int main() {
             shoppingList.pop();
 
         // 'add to cart' menu
-            
+        if (itemFound == true) {
             cout << "Would you like to add any of the above to your cart?\n"
             "Type the number of the store to buy from, or '0' for none: ";
             cin >> storeSelect;
@@ -142,6 +145,10 @@ int main() {
                                     cin >> quantity;
 
                                     // add it.at(curItemNum) to cart, with quantity
+                                    Product tempProd = it.at(curItemNum);
+                                    tempProd.quantity = quantity;
+                                    cart.push(tempProd);
+
                                     cartTotal += (it.at(curItemNum - 1).price) * quantity;
                                     cout << "current cart total is: $" << float(cartTotal) / 100 << endl;
                                 }
@@ -151,7 +158,7 @@ int main() {
                 }
                 currentNode = currentNode->next;
             }
-
+            }
             break;
 
             case 'C':
