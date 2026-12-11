@@ -97,7 +97,7 @@ int main() {
     string userProd;
     int cartTotal = 0;
     int storeSelect;
-    string itemSelect;
+    int itemSelect;
 
     while(input != 'E') {
         switch(input) {
@@ -129,14 +129,26 @@ int main() {
             
             cout << "Would you like to add any of the above to your cart?\n"
             "Type the number of the store to buy from, or '0' for none: ";
-            cin << storeSelect;
+            cin >> storeSelect;
             cout << "Type the item number from this store you would like: ";
-            cin 
+            cin >> itemSelect;
             currentNode = &head;
             while (currentNode != nullptr) {
                 if (currentNode->store.ID == storeSelect) {
-                    for (auto it : currentNode->store.stock)
-                        if (it.at(0).category == )
+                    for (auto it : currentNode->store.stock) {
+                        if (it.at(0).category == userProd) {
+                            for (int curItemNum = 1; curItemNum < it.size(); ++curItemNum) {
+                                if (curItemNum == itemSelect) {
+                                    cout << "how many " << userProd << " would you like?";
+                                    int quantity;
+                                    cin >> quantity;
+
+                                    // add it.at(curItemNum) to cart, with quanity
+                                    cartTotal += it.at(curItemNum).price;
+                                }
+                            }
+                        }
+                    }
                 }
                 currentNode = currentNode->next;
             }
